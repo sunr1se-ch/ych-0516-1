@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Oswald', -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.95);
+  background-color: #0a1628;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-water-pattern {
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(30, 136, 168, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(212, 168, 75, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(199, 62, 62, 0.05) 0%, transparent 60%),
+    linear-gradient(180deg, #0a1628 0%, #0d1b2e 50%, #0a1628 100%);
+}
+
+.water-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(30, 136, 168, 0.02) 2px,
+      rgba(30, 136, 168, 0.02) 4px
+    );
+  animation: wave 8s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.glass-card {
+  background: rgba(19, 37, 61, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 168, 75, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 0 0 15px rgba(212, 168, 75, 0.4), 0 0 30px rgba(212, 168, 75, 0.2);
+}
+
+.pulse-ring {
+  position: absolute;
+  border-radius: 50%;
+  animation: ripple 1s ease-out infinite;
+}
+
+.text-shadow-glow {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+.timeline-track {
+  background: linear-gradient(90deg, 
+    rgba(212, 168, 75, 0.1) 0%, 
+    rgba(30, 136, 168, 0.1) 50%, 
+    rgba(212, 168, 75, 0.1) 100%
+  );
+}
+
+.hit-zone {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(45, 154, 92, 0.3) 45%, 
+    rgba(45, 154, 92, 0.5) 50%, 
+    rgba(45, 154, 92, 0.3) 55%, 
+    transparent 100%
+  );
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-dragon-gold text-deep-water font-semibold rounded-lg 
+         hover:bg-dragon-gold-dark active:scale-95 transition-all duration-150
+         shadow-lg hover:shadow-dragon-gold/30;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-deep-water-light border border-dragon-gold/30 text-white 
+         rounded-lg hover:bg-dragon-gold/10 active:scale-95 transition-all duration-150;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.score-perfect {
+  color: #2d9a5c;
+  text-shadow: 0 0 20px rgba(45, 154, 92, 0.8);
+}
+
+.score-good {
+  color: #d4a84b;
+  text-shadow: 0 0 20px rgba(212, 168, 75, 0.8);
+}
+
+.score-miss {
+  color: #c73e3e;
+  text-shadow: 0 0 20px rgba(199, 62, 62, 0.8);
+}
