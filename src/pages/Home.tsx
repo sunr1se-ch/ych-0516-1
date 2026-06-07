@@ -7,6 +7,7 @@ import { StatsPanel } from '@/components/StatsPanel';
 import { BestScorePanel } from '@/components/BestScorePanel';
 import { ControlPanel } from '@/components/ControlPanel';
 import { useTrainingStore } from '@/store/useTrainingStore';
+import { useAudioPlayer } from '@/hooks/useAudioPlayer';
 
 export default function Home() {
   const {
@@ -22,6 +23,8 @@ export default function Home() {
   const lastHitTimeRef = useRef<number>(0);
   const isPlayingRef = useRef(false);
   const isPausedRef = useRef(false);
+
+  const audioPlayer = useAudioPlayer();
 
   const tick = useCallback(() => {
     if (!isPlayingRef.current || isPausedRef.current) {
@@ -40,6 +43,7 @@ export default function Home() {
 
     if (currentTime >= currentSegment.duration) {
       setCurrentTime(currentSegment.duration);
+      audioPlayer.stop();
       isPlayingRef.current = false;
       isPausedRef.current = false;
       if (intervalRef.current) {
@@ -51,11 +55,15 @@ export default function Home() {
     }
 
     setCurrentTime(currentTime);
-  }, [setCurrentTime]);
+    audioPlayer.scheduleBeats(currentTime);
+  }, [setCurrentTime, audioPlayer]);
 
   const startPlaybackLocal = useCallback(() => {
     const { currentSegment } = useTrainingStore.getState();
     if (!currentSegment) return;
+
+    audioPlayer.setDrumBeats(currentSegment.drumBeats);
+    audioPlayer.start();
 
     startTimeRef.current = performance.now();
     pausedTimeRef.current = 0;
@@ -67,7 +75,7 @@ export default function Home() {
     }
     intervalRef.current = window.setInterval(tick, 16);
     tick();
-  }, [tick]);
+  }, [tick, audioPlayer]);
 
   const handleStart = useCallback(() => {
     startPlayback();
@@ -84,11 +92,14 @@ export default function Home() {
           clearInterval(intervalRef.current);
           intervalRef.current = null;
           pausedTimeRef.current += performance.now() - startTimeRef.current;
+          audioPlayer.pause();
         }
 
         if (!state.isPaused && state.isPlaying && !intervalRef.current) {
           startTimeRef.current = performance.now();
           intervalRef.current = window.setInterval(tick, 16);
+          audioPlayer.resume();
+          audioPlayer.seekTo(pausedTimeRef.current);
           tick();
         }
 
@@ -98,12 +109,13 @@ export default function Home() {
             intervalRef.current = null;
           }
           pausedTimeRef.current = 0;
+          audioPlayer.stop();
         }
       }
     );
 
     return unsubscribe;
-  }, [tick]);
+  }, [tick, audioPlayer]);
 
   useEffect(() => {
     return () => {
